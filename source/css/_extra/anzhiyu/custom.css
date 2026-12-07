@@ -214,3 +214,29 @@ html.hide-aside .layout > div:first-child {
     opacity: 1;
   }
 }
+
+/* 移动端：标题两行时标签行不再绝对定位，避免与标题重叠 */
+@media screen and (max-width: 768px) {
+  #recent-posts > .recent-post-item > .recent-post-info {
+    height: auto;
+    min-height: 150px;
+    padding-bottom: 18px;
+  }
+  #recent-posts > .recent-post-item > .recent-post-info > .article-meta-wrap {
+    position: static;
+    margin-top: 14px;
+  }
+}
+
+/* 文章页手机端：封面不模糊，只压暗 + 标题区暗色渐变，保证白色标题可读 */
+@media (max-width: 768px) {
+  #page-header.post-bg #post-top-cover {
+    filter: brightness(72%);
+  }
+  #page-header.post-bg #post-top-cover::after {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.38), rgba(0, 0, 0, 0.16) 60%, transparent);
+  }
+  #page-header.post-bg #post-info .post-title {
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+  }
+}
